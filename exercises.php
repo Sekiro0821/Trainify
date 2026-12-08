@@ -13,7 +13,7 @@ $selectedGroup = isset($_GET['muscle_group']) && $_GET['muscle_group'] !== "" ? 
 $sql = "SELECT 
             e.exercise_id, 
             e.exercise_name, 
-            GROUP_CONCAT(CONCAT(mg.muscle_group_name, ' (', emg.muscle_role, ')') SEPARATOR ', ') AS muscles
+            GROUP_CONCAT(CONCAT(mg.muscle_group_name, ' (', emg.muscle_role, ')') ORDER BY emg.muscle_role ASC SEPARATOR ', ') AS muscles
         FROM exercises e
         LEFT JOIN exercise_muscle_groups emg ON e.exercise_id = emg.exercise_id
         LEFT JOIN muscle_group mg ON emg.muscle_group_id = mg.muscle_group_id";
